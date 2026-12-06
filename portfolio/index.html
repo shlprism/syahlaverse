@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Syahla - Kelas X PPLG</title>
+  
+  <!-- Import Google Font Modern Bersih (Poppins) -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <!-- Menghubungkan file HTML dengan file CSS eksternal -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    /* 1. Teks Ketikan dengan Font Biasa (Poppins) & Gradasi Halus */
+    .typing-container {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 8px;
+      letter-spacing: 1.5px;
+    }
+    
+    #typing-text {
+      background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cursor {
+      display: inline-block;
+      color: #2575fc;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* 2. Animasi Muncul Saat Di-Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.7s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3. Tombol Filter Interaktif di Certificates */
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1.5px solid #2575fc;
+      background: transparent;
+      color: #2575fc;
+      border-radius: 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: #2575fc;
+      color: #ffffff;
+    }
+
+    /* 4. Paksa Certificates & Portfolio Berjajar ke Samping */
+    .cert-grid, .portfolio-grid {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: stretch !important;
+      gap: 24px !important;
+    }
+
+    .cert-card, .skill-item, .portfolio-showcase {
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cert-card:hover, .skill-item:hover, .portfolio-showcase:hover {
+      transform: translateY(-6px);
+    }
+
+    .click-hint {
+      display: block;
+      font-size: 0.75rem;
+      color: #2575fc;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* 5. Styling Pop-up (Modal) */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .popup-content {
+      background: #ffffff;
+      color: #222222;
+      padding: 28px;
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-content img {
+      max-width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .popup-content h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.2rem;
+    }
+
+    .popup-content p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-size: 26px;
+      font-weight: bold;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #2575fc;
+    }
+
+    /* 6. Efek Cahaya saat Layar Dipencet */
+    .click-glow {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(37, 117, 252, 0.85) 0%, rgba(106, 17, 203, 0.4) 50%, transparent 75%);
+      box-shadow: 0 0 20px rgba(37, 117, 252, 0.7), 0 0 35px rgba(106, 17, 203, 0.5);
+      animation: glowRipple 0.65s ease-out forwards;
+    }
+
+    @keyframes glowRipple {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(4.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#portfolio"> Design</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <h1>Welcome!</h1>
+      <p>to Syahla's Portfolio</p>
+      <div class="typing-container">
+        <span id="typing-text"></span><span class="cursor">|</span>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container reveal">
+      <h2>About Me</h2>
+      <div class="about-card">
+        <div class="about-image">
+          <img src="assets/si cantik.jpeg" alt="Foto Profil Syahla">
+        </div>
+        <div class="about-text">
+          <p>Halo, saya Syahla, siswa kelas X PPLG yang memiliki ketertarikan di bidang pengembangan web dan desain UI/UX.</p>
+          <p>Berfokus pada pembuatan tampilan website yang modern, responsif, dan mudah digunakan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="container reveal">
+      <h2>Skills/Applications</h2>
+      <div class="skills-grid">
+        <article class="skill-item" data-title="Visual Studio Code" data-detail="Code editor utama yang digunakan untuk menulis, mengedit, dan mengelola kode proyek website secara efisien.">
+          <img src="assets/Visual Studio Code.jpg" alt="Visual Studio Code">
+          <p>Visual Studio Code untuk pengembangan web dan animasi interaktif.</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+        <article class="skill-item" data-title="GitHub" data-detail="Platform version control untuk menyimpan repositori kode, melacak perubahan proyek, dan berkolaborasi.">
+          <img src="assets/Github Logo PNG Vector (SVG) Free Download.jpg" alt="GitHub">
+          <p>Github untuk manajemen kode dan kolaborasi tim.</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+        <article class="skill-item" data-title="Figma UI/UX" data-detail="Digunakan untuk merancang wireframe, prototype interaktif, dan sistem desain aplikasi mobile maupun web.">
+          <img src="assets/Figma_ The collaborative canvas for design, code, and AI.jpg" alt="Figma">
+          <p>Figma untuk perancangan UI/UX website dan aplikasi mobile.</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+        <article class="skill-item" data-title="JavaScript" data-detail="Bahasa pemrograman untuk membuat halaman web menjadi dinamis, interaktif, dan responsif terhadap aksi pengguna.">
+          <img src="assets/Javascripting - Un site pour trouver les merveilles du Javascript.jpg" alt="JavaScript">
+          <p>Javascript untuk pengembangan web dan animasi interaktif.</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+        <article class="skill-item" data-title="CSS" data-detail="Digunakan untuk mengatur tata letak (layout), warna, tipografi, serta efek transisi dan animasi visual web.">
+          <img src="assets/Flow Charts with CSS Anchor Positioning (1).jpg" alt="CSS">
+          <p>CSS untuk styling dan animasi halaman web.</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+        <article class="skill-item" data-title="HTML" data-detail="Bahasa markup dasar untuk membangun kerangka, struktur semantik, dan elemen konten utama halaman web.">
+          <img src="assets/download (16).jpg" alt="HTML">
+          <p>HTML untuk struktur dan konten halaman web.</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+      </div>
+    </section>
+    <!-- Certificates Section (Berjajar ke Samping) -->
+    <section id="certificates" class="container reveal">
+      <h2>Certificates</h2>
+      
+      <!-- Tombol Filter Interaktif -->
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="web">Pelatihan WEB</button>
+        <button class="filter-btn" data-filter="uiux">Desain UI/UX</button>
+      </div>
+
+      <div class="cert-grid">
+        <article class="cert-card" data-category="web" data-title="Pelatihan Web Development" data-detail="Menyelesaikan pelatihan dasar HTML, CSS, dan pembuatan halaman web responsif.">
+          <img src="assets/Screenshot 2026-12-02 192100.png" alt="Sertifikat Web">
+          <p>Pelatihan Web Development</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+        <article class="cert-card" data-category="uiux" data-title="Desain UI/UX" data-detail="Merancang wireframe dan prototype antarmuka aplikasi menggunakan Figma.">
+          <img src="assets/Screenshot 2026-12-06 101433.png" alt="Sertifikat UI/UX">
+          <p>Computational Thinking</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+        <article class="cert-card" data-category="web" data-title="Dasar Pemrograman Web" data-detail="Memahami logika pemrograman dasar dan manipulasi DOM menggunakan JavaScript.">
+          <img src="assets/Screenshot 2026-12-02 192709.png" alt="Sertifikat JS">
+          <p>Dasar Pemrograman Web</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portfolio & Design Section (Berjajar ke Samping) -->
+    <section id="portfolio" class="container reveal">
+      <h2>Portfolio & Design</h2>
+      <div class="portfolio-grid">
+        <article class="portfolio-showcase" data-title="Website Portofolio Pribadi" data-detail="Website portofolio interaktif yang dibangun menggunakan HTML, CSS, dan JavaScript modern.">
+          <img src="assets/Screenshot 2026-12-02 190432.png" alt="Website Portofolio">
+          <h3>Website To Do List</h3>
+          <p>Web Development (HTML, CSS, JS)</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+
+        <article class="portfolio-showcase" data-title="Desain UI/UX Aplikasi Mobile" data-detail="Perancangan wireframe, desain antarmuka, dan prototype interaktif menggunakan Figma.">
+          <img src="assets/Hitam dan Merah Minimalis Website Kedai Restoran UI Prototipe.jpg" alt="Desain UI/UX Figma">
+          <h3>Desain WEB</h3>
+          <p>UI/UX Design AkuQost</p>
+          <span class="click-hint">Klik untuk detail</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container reveal">
+      <h2>Contact Me</h2>
+      <form class="contact-form">
+        <input type="text" placeholder="Nama Lengkap" required>
+        <input type="email" placeholder="Alamat Email" required>
+        <textarea rows="4" placeholder="Tulis pesan kamu di sini..." required></textarea>
+        <button type="submit">Kirim Pesan</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Syahla - Kelas X PPLG. All rights reserved.</p>
+  </footer>
+
+  <!-- Pop-up Modal -->
+  <div id="popup-modal" class="popup-overlay">
+    <div class="popup-content">
+      <span class="close-btn">&times;</span>
+      <img id="popup-img" src="" alt="Preview">
+      <h3 id="popup-title"></h3>
+      <p id="popup-desc"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Efek Ketikan
+    const texts = ["Web Developer", "UI/UX Designer", "Siswa X PPLG"];
+    let textIndex = 0, charIndex = 0, isDeleting = false;
+    const typingElement = document.getElementById("typing-text");
+
+    function typeEffect() {
+      const currentText = texts[textIndex];
+      typingElement.textContent = isDeleting 
+        ? currentText.substring(0, charIndex - 1) 
+        : currentText.substring(0, charIndex + 1);
+      charIndex += isDeleting ? -1 : 1;
+
+      let speed = isDeleting ? 50 : 100;
+      if (!isDeleting && charIndex === currentText.length) {
+        speed = 1500;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        speed = 400;
+      }
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 2. Animasi Muncul Saat Scroll
+    function revealOnScroll() {
+      document.querySelectorAll(".reveal").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+          el.classList.add("active");
+        }
+      });
+    }
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // 3. Filter Sertifikat
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".cert-card").forEach((card) => {
+          card.style.display = (filter === "all" || card.getAttribute("data-category") === filter) ? "block" : "none";
+        });
+      });
+    });
+
+    // 4. Pop-up Modal
+    const modal = document.getElementById("popup-modal");
+    document.querySelectorAll(".skill-item, .cert-card, .portfolio-showcase").forEach((item) => {
+      item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        document.getElementById("popup-img").src = img ? img.src : "";
+        document.getElementById("popup-title").textContent = item.getAttribute("data-title");
+        document.getElementById("popup-desc").textContent = item.getAttribute("data-detail");
+        modal.style.display = "flex";
+      });
+    });
+    document.querySelector(".close-btn").addEventListener("click", () => modal.style.display = "none");
+    window.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+
+    // 5. Efek Cahaya saat Layar Dipencet
+    document.addEventListener("click", (e) => {
+      const glow = document.createElement("span");
+      glow.classList.add("click-glow");
+      glow.style.left = `${e.clientX}px`;
+      glow.style.top = `${e.clientY}px`;
+      document.body.appendChild(glow);
+      glow.addEventListener("animationend", () => glow.remove());
+    });
+  </script>
+</body>
+</html>
