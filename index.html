@@ -193,9 +193,26 @@
       0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
       100% { transform: translate(-50%, -50%) scale(4.5); opacity: 0; }
     }
+
+    /* 7. Animasi Gradasi Jalan pada Tulisan Welcome! (Abu, Ungu, Hitam, Biru) */
+    .hero h1 {
+      background: linear-gradient(90deg, #a8b2d1, #7f00ff, #1e202c, #2575fc, #a8b2d1);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientJalan 4.5s ease infinite;
+    }
+
+    @keyframes gradientJalan {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
   </style>
 </head>
 <body>
+
 
   <!-- Navigasi -->
   <header class="navbar-wrapper">
@@ -322,12 +339,12 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="container reveal">
+       <section id="contact" class="container reveal">
       <h2>Contact Me</h2>
-      <form class="contact-form">
-        <input type="text" placeholder="Nama Lengkap" required>
-        <input type="email" placeholder="Alamat Email" required>
-        <textarea rows="4" placeholder="Tulis pesan kamu di sini..." required></textarea>
+      <form class="contact-form" action="https://formspree.io/f/xljndrbz" method="POST">
+        <input type="text" name="nama" placeholder="Nama Lengkap" required>
+        <input type="email" name="email" placeholder="Alamat Email" required>
+        <textarea name="pesan" rows="4" placeholder="Tulis pesan kamu di sini..." required></textarea>
         <button type="submit">Kirim Pesan</button>
       </form>
     </section>
