@@ -1,0 +1,372 @@
+/* Menghapus margin dan padding bawaan browser */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Latar Belakang Luar Angkasa (Dark Mode) + Cahaya Glow Biru */
+body {
+  background-color: #030712;
+  background-image: 
+    radial-gradient(circle at 50% 10%, rgba(29, 78, 216, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 50% 60%, rgba(30, 64, 175, 0.20) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: #ffffff;
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Wadah pembatas lebar konten agar tetap di tengah */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 70px 20px;
+  text-align: center;
+}
+
+h1, h2 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(180deg, #ffffff 30%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 36px;
+}
+
+/* Navbar Kapsul */
+.navbar-wrapper {
+  position: sticky;
+  top: 16px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.navbar ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 24px;
+  padding: 12px 32px;
+  background-color: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.navbar a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.25s ease;
+}
+
+.navbar a:hover {
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  font-size: 56px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+/* About Me */
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 36px;
+  text-align: left;
+  background-color: rgba(13, 20, 36, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.about-image img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: block;
+}
+
+.about-text p {
+  color: #94a3b8;
+  font-size: 15px;
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 28px;
+  text-align: left;
+}
+
+.skill-item {
+  padding: 8px 4px;
+  transition: transform 0.25s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-4px);
+}
+
+.skill-item img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  margin-bottom: 14px;
+  border-radius: 12px;
+}
+
+.skill-item p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Certificates */
+.cert-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.cert-card {
+  width: 240px;
+  padding: 16px;
+  background-color: rgba(13, 20, 36, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 10px 25px rgba(29, 78, 216, 0.25);
+}
+
+.cert-card img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.cert-card p {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* Portfolio & Design */
+.portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.portfolio-showcase {
+  width: 320px;
+  padding: 18px;
+  background-color: rgba(13, 20, 36, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portfolio-showcase:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 12px 30px rgba(29, 78, 216, 0.25);
+}
+
+.portfolio-showcase img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.portfolio-showcase h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.portfolio-showcase p {
+  font-size: 13.5px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+/* Tombol Aksi Kapsul */
+.btn-secondary {
+  display: inline-block;
+  padding: 12px 32px;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Form Input Contact */
+.contact-form {
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 16px 20px;
+  color: #ffffff;
+  background-color: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
+}
+
+.contact-form button {
+  padding: 14px 32px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: center;
+  min-width: 180px;
+}
+
+.contact-form button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 48px 20px 36px;
+  font-size: 14px;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: 30px;
+}
+
+/* Efek Cahaya Saat Layar Dipencet */
+.click-glow {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(37, 117, 252, 0.85) 0%, rgba(106, 17, 203, 0.4) 50%, transparent 75%);
+  box-shadow: 0 0 20px rgba(37, 117, 252, 0.7), 0 0 35px rgba(106, 17, 203, 0.5);
+  animation: glowRipple 0.65s ease-out forwards;
+}
+
+@keyframes glowRipple {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(4.5); opacity: 0; }
+}
+
+/* Responsive HP */
+@media (max-width: 768px) {
+  .about-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .skill-item img {
+    margin: 0 auto 12px;
+  }
+  .cert-card,
+  .portfolio-showcase {
+    width: 100%;
+    max-width: 340px;
+  }
+  .navbar ul {
+    gap: 12px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+}
